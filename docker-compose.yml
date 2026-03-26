@@ -1,0 +1,29 @@
+services:
+  erp-backend:
+    image: lakshan2001sachintha/coresync-admin-service:v4
+    container_name: coresync-admin-service
+    ports:
+      - "8080:8080"
+    restart: always
+
+  sales-service:
+    image: lakshan2001sachintha/coresync-sales-crm-service:v3
+    container_name: coresync-sales-crm-service
+    ports:
+      - "8085:8085"
+    environment:
+      ERP_BACKEND_URL: http://erp-backend:8080
+    depends_on:
+      - erp-backend
+    restart: always
+
+  inventory-service:
+    image: lakshan2001sachintha/coresync-inventory-service:v4
+    container_name: coresync-inventory-service
+    ports:
+      - "8084:8084"
+    environment:
+      ERP_BACKEND_URL: http://erp-backend:8080
+    depends_on:
+      - erp-backend
+    restart: always
